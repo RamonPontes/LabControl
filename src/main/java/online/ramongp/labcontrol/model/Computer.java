@@ -14,6 +14,16 @@ public class Computer {
     @Transient
     private Boolean connected;
 
+    public Computer() {
+    }
+
+    public Computer(String macAddress, String ipAddress, String name) {
+        this.macAddress = macAddress;
+        this.ipAddress = ipAddress;
+        this.name = name;
+        this.connected = false;
+    }
+
     public Long getId() {
         return id;
     }
