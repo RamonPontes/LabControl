@@ -37,4 +37,12 @@ public class ArpUtils {
             return null;
         }
     }
+
+    public void clearArpCache() {
+        try {
+            Runtime.getRuntime().exec("arp -d *");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

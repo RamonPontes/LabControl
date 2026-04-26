@@ -23,6 +23,7 @@ public class LanUtils {
    }
 
     public void pingAllDevices() {
+        arpUtils.clearArpCache();
         devices.clear();
 
         for (int i = 1; i <= 10; i++) {
@@ -35,6 +36,8 @@ public class LanUtils {
     }
 
     public String getDeviceMacAddressByIpAddress(String ipAddress) {
+        arpUtils.clearArpCache();
+
         if (!pingDevice(ipAddress)) {
             return null;
         }
@@ -42,8 +45,10 @@ public class LanUtils {
         return arpUtils.getMacAddressByIpAddress(ipAddress);
     }
 
-    public String getDeviceIpAddressByMacAddress(String macAddress, boolean pingALlDevices) {
-        if (pingALlDevices) {
+    public String getDeviceIpAddressByMacAddress(String macAddress, boolean pingAllDevices) {
+        arpUtils.clearArpCache();
+
+        if (pingAllDevices) {
             pingAllDevices();
         }
 
@@ -55,7 +60,7 @@ public class LanUtils {
 
                 if (mac.equals(macAddress)) {
                     return entry.getKey();
-                } else if (pingALlDevices) {
+                } else if (pingAllDevices) {
                     getDeviceIpAddressByMacAddress(mac, true);
                 }
             }
