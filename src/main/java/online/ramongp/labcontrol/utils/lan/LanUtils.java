@@ -1,35 +1,79 @@
 package online.ramongp.labcontrol.utils.lan;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.net.InetAddress;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class LanUtils {
+    @Autowired
+    private ArpUtils arpUtils;
+
     private final static int TIMEOUT = 1500;
     private final static String SUBNET = "192.168.1.";
 
-    private List<String> devices;
+    // ipAddress -> macAddress
+    private Map<String, String> devices;
 
     public LanUtils() {
-        this.devices = new ArrayList<>();
+        this.devices = new HashMap<>();
    }
 
-    private void pingAllDevices() throws IOException {
-        for (int i = 0; i <= 255; i++) {
-            String ipAddress = SUBNET + i;
-            InetAddress address  = InetAddress.getByName(ipAddress);
+    public void pingAllDevices() {
+        devices.clear();
 
-            if (address.isReachable(TIMEOUT)) {
-                devices.add(ipAddress);
+        for (int i = 1; i <= 10; i++) {
+            String ipAddress = SUBNET + i;
+
+            if (pingDevice(ipAddress)) {
+                devices.put(ipAddress, arpUtils.getMacAddressByIpAddress(ipAddress));
             }
         }
     }
 
-    public List<String> getDevices() {
+    public String getDeviceMacAddressByIpAddress(String ipAddress) {
+        if (!pingDevice(ipAddress)) {
+            return null;
+        }
+
+        return arpUtils.getMacAddressByIpAddress(ipAddress);
+    }
+
+    public String getDeviceIpAddressByMacAddress(String macAddress, boolean pingALlDevices) {
+        if (pingALlDevices) {
+            pingAllDevices();
+        }
+
+        for (Map.Entry<String, String> entry : devices.entrySet()) {
+            if (entry.getValue().equals(macAddress)) {
+                pingDevice(entry.getKey());
+
+                String mac = arpUtils.getMacAddressByIpAddress(entry.getKey());
+
+                if (mac.equals(macAddress)) {
+                    return entry.getKey();
+                } else if (pingALlDevices) {
+                    getDeviceIpAddressByMacAddress(mac, true);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public boolean pingDevice(String ipAddress) {
+        try {
+            InetAddress address  = InetAddress.getByName(ipAddress);
+            return address.isReachable(TIMEOUT);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public Map<String, String> getDevices() {
         return devices;
     }
 }
