@@ -11,6 +11,9 @@ import java.io.InputStreamReader;
 @Service
 public class ArpUtils {
     public String getMacAddressByIpAddress(String ipAddress) {
+        if (!validateIpAddress(ipAddress))
+            return null;
+
         try {
             Process process = Runtime.getRuntime().exec("arp -a " + ipAddress);
 
@@ -44,5 +47,27 @@ public class ArpUtils {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private boolean validateIpAddress(String ipAddress) {
+        String[] parts = ipAddress.split("\\.");
+
+        if (parts.length != 4) {
+            return false;
+        }
+
+        for (String part : parts) {
+            try {
+                int num = Integer.parseInt(part);
+
+                if (num < 0 || num > 255) {
+                    return false;
+                }
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
