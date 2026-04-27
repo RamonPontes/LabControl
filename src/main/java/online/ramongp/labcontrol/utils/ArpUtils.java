@@ -1,4 +1,4 @@
-package online.ramongp.labcontrol.utils.lan;
+package online.ramongp.labcontrol.utils;
 
 import org.springframework.stereotype.Service;
 

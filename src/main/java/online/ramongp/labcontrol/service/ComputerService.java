@@ -3,12 +3,10 @@ package online.ramongp.labcontrol.service;
 import online.ramongp.labcontrol.dto.RegisterComputerDTO;
 import online.ramongp.labcontrol.model.Computer;
 import online.ramongp.labcontrol.repository.ComputerRepository;
-import online.ramongp.labcontrol.utils.lan.LanUtils;
+import online.ramongp.labcontrol.utils.LanUtils;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 @Service
 public class ComputerService {
