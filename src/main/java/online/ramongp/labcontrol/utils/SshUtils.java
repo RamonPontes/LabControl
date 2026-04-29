@@ -4,7 +4,9 @@ import com.jcraft.jsch.*;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class SshUtils {
@@ -12,13 +14,22 @@ public class SshUtils {
     private final static String DEFAULT_PASSWORD = "password";
     private final static int DEFAULT_PORT = 8022;
 
-    private List<Session> devices;
+    // IpAddress -> Session
+    private Map<String, Session> devices;
 
     public SshUtils() {
-        this.devices = new ArrayList<>();
+        this.devices = new HashMap<>();
     }
 
     public boolean connect(String ipAddress) {
+        if (devices.containsKey(ipAddress)) {
+            if (devices.get(ipAddress).isConnected()) {
+                return true;
+            } else {
+                devices.remove(ipAddress);
+            }
+        }
+
         try {
             JSch jsch = new JSch();
             Session session= jsch.getSession(DEFAULT_USERNAME, ipAddress, DEFAULT_PORT);
@@ -27,7 +38,7 @@ public class SshUtils {
 
             session.connect();
 
-            devices.add(session);
+            devices.put(ipAddress, session);
 
             return true;
         } catch (JSchException e) {
