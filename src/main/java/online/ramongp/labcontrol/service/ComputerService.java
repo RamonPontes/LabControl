@@ -36,7 +36,7 @@ public class ComputerService {
                 return null; // Sem nenhum dispositivo encontrado com o IP fornecido
             }
         } else if (body.getMacAddress() != null) {
-            String ipAddress = lanUtils.getDeviceIpAddressByMacAddress(body.getMacAddress(), true);
+            String ipAddress = lanUtils.getDeviceIpAddressByMacAddress(body.getMacAddress());
 
             if (ipAddress != null) {
                 if (computerRepository.findByMacAddress(body.getMacAddress()).isPresent()) {

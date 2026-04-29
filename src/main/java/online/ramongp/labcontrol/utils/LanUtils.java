@@ -76,24 +76,12 @@ public class LanUtils {
         return arpUtils.getMacAddressByIpAddress(ipAddress);
     }
 
-    public String getDeviceIpAddressByMacAddress(String macAddress, boolean pingAllDevices) {
-        arpUtils.clearArpCache();
-
-        if (pingAllDevices) {
-            pingAllDevices();
-        }
+    public String getDeviceIpAddressByMacAddress(String macAddress) {
+        pingAllDevices();
 
         for (Map.Entry<String, LanDevice> entry : devices.entrySet()) {
-            if (entry.getValue().getMacAddress().equals(macAddress)) {
-                pingDevice(entry.getKey());
-
-                String mac = arpUtils.getMacAddressByIpAddress(entry.getKey());
-
-                if (mac.equals(macAddress)) {
-                    return entry.getKey();
-                } else if (pingAllDevices) {
-                    getDeviceIpAddressByMacAddress(mac, true);
-                }
+            if (entry.getValue().getMacAddress() != null && entry.getValue().getMacAddress().equals(macAddress)) {
+                return entry.getKey();
             }
         }
 
