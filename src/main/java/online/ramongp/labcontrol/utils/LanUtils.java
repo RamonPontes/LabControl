@@ -24,6 +24,7 @@ public class LanUtils {
 
     // ipAddress -> macAddress
     private Map<String, LanDevice> devices;
+
     @Autowired
     private ComputerRepository computerRepository;
 
@@ -108,5 +109,9 @@ public class LanUtils {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void setDeviceConnected(String ipAddress) {
+        devices.get(ipAddress).setConnected(true);
     }
 }

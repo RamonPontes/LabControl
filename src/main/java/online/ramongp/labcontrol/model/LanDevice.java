@@ -6,6 +6,7 @@ public class LanDevice {
     private Boolean registered;
     private Boolean sshEnabled;
     private String computerName;
+    private Boolean connected;
 
     public LanDevice(String ipAddress, String macAddress, Boolean registered, Boolean sshEnabled, String computerName) {
         this.ipAddress = ipAddress;
@@ -13,6 +14,7 @@ public class LanDevice {
         this.registered = registered;
         this.sshEnabled = sshEnabled;
         this.computerName = computerName;
+        this.connected = false;
     }
 
     public String getIpAddress() {
@@ -53,5 +55,13 @@ public class LanDevice {
 
     public void setComputerName(String computerName) {
         this.computerName = computerName;
+    }
+
+    public Boolean getConnected() {
+        return connected;
+    }
+
+    public void setConnected(Boolean connected) {
+        this.connected = connected;
     }
 }
