@@ -45,4 +45,8 @@ public class SshUtils {
             return false;
         }
     }
+
+    public void disconnect(String ipAddress) {
+        devices.remove(ipAddress);
+    }
 }

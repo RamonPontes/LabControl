@@ -29,10 +29,23 @@ public class ComputerControlService {
         }
 
         if (sshUtils.connect(ipAddress)) {
-            lanUtils.setDeviceConnected(ipAddress);
+            lanUtils.setDeviceConnected(ipAddress, true);
             return true;
         } else {
             return false;
         }
+    }
+
+    public void sshDisconnect(Long computerId) {
+        Computer computer = computerRepository.findById(computerId)
+                .orElseThrow(() -> new RuntimeException("computer not found"));
+
+        String ipAddress = lanUtils.getDeviceIpAddressByMacAddress(computer.getMacAddress());
+        if (ipAddress == null) {
+            return;
+        }
+        lanUtils.setDeviceConnected(ipAddress, false);
+
+        sshUtils.disconnect(ipAddress);
     }
 }

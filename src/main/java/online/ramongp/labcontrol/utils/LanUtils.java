@@ -111,7 +111,7 @@ public class LanUtils {
         }
     }
 
-    public void setDeviceConnected(String ipAddress) {
-        devices.get(ipAddress).setConnected(true);
+    public void setDeviceConnected(String ipAddress, boolean status) {
+        devices.get(ipAddress).setConnected(status);
     }
 }

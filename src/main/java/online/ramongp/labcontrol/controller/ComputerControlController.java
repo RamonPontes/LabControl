@@ -20,4 +20,10 @@ public class ComputerControlController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/shhDisconnect")
+    public ResponseEntity<?> shhDisconnect(@PathVariable Long computerId){
+        computerControlService.sshDisconnect(computerId);
+        return ResponseEntity.ok().build();
+    }
 }
