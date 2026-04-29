@@ -8,20 +8,21 @@ public class Computer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String ipAddress;
     private String macAddress;
 
     @Transient
     private Boolean connected;
+    @Transient
+    private Boolean online;
 
     public Computer() {
     }
 
-    public Computer(String macAddress, String ipAddress, String name) {
+    public Computer(String macAddress, String name) {
         this.macAddress = macAddress;
-        this.ipAddress = ipAddress;
         this.name = name;
         this.connected = false;
+        this.online = false;
     }
 
     public Long getId() {
@@ -40,14 +41,6 @@ public class Computer {
         this.name = name;
     }
 
-    public String getIpAddress() {
-        return ipAddress;
-    }
-
-    public void setIpAddress(String ipAddress) {
-        this.ipAddress = ipAddress;
-    }
-
     public String getMacAddress() {
         return macAddress;
     }
@@ -62,5 +55,13 @@ public class Computer {
 
     public void setConnected(Boolean connected) {
         this.connected = connected;
+    }
+
+    public Boolean getOnline() {
+        return online;
+    }
+
+    public void setOnline(Boolean online) {
+        this.online = online;
     }
 }

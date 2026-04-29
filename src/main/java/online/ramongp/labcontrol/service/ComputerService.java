@@ -8,6 +8,8 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ComputerService {
     @Autowired
@@ -27,7 +29,6 @@ public class ComputerService {
 
                 Computer computer = new Computer(
                        macAddress,
-                        body.getIpAddress(),
                         body.getName()
                 );
 
@@ -45,7 +46,6 @@ public class ComputerService {
 
                 Computer computer = new Computer(
                         body.getMacAddress(),
-                        ipAddress,
                         body.getName()
                 );
 
@@ -56,5 +56,15 @@ public class ComputerService {
         } else {
             return null; // Deve fornecer pelo menos um dos campos (IP ou MAC) para registrar o computador
         }
+    }
+
+    public @Nullable List<Computer> getAllComputers() {
+        List<Computer> computers = computerRepository.findAll();
+
+        for (Computer computer : computers) {
+            computer.setOnline(lanUtils.getDeviceIpAddressByMacAddress(computer.getMacAddress()) != null);
+        }
+
+        return computers;
     }
 }
